@@ -13,26 +13,32 @@ font_size = int(12 * ratio)
 exp_input = None
 exp_output = None
 score = 0
+q_num = 0
+points = None
 
 def start_estimation():
     print("Estimation started")
     global points
-    points = tk.Label(frame, text="score: "+str(score), font=(default_font, font_size))
+    points = tk.Label(frame, text=f"score: {score:.2f}", font=(default_font, font_size))
     points.pack(anchor='center')
+    button.configure(text= "submit", command=submit_ans)
+    entry.configure(background="grey")
     questioning()
 
 def questioning():
     label.configure(text=change_exp())
-    entry.configure(background="grey")
-    button.configure(text= "submit", command=submit_ans())
 
 
 def change_exp():
     global exp_input, exp_output
     from questions import get_questions
     questions = get_questions()
-    exp_input = questions[0]["answer"]
-    exp_output = questions[0]["question"]
+    global q_num
+    exp_input = questions[q_num]["answer"]
+    exp_output = questions[q_num]["question"]
+    q_num += 1
+    if q_num >= len(questions):
+        q_num = 0
     return exp_output
 
 def submit_ans():
@@ -41,7 +47,8 @@ def submit_ans():
         from scoring import calculate_score
         global score
         score += calculate_score(input, exp_input)
-        points.configure(text="score: "+str(score))
+        points.configure(text=f"score: {score:.2f}")
+        questioning()
     except ValueError:
         print("invalid input. please enter a valid integer.")
 
@@ -58,6 +65,5 @@ entry = tk.Entry(frame, font=(default_font, font_size))
 entry.pack(anchor='center')
 button = tk.Button(frame, text="click to start", command=start_estimation, font=(default_font, font_size))
 button.pack(anchor='center')
-points = None
 
 root.mainloop()
