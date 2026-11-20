@@ -1,6 +1,8 @@
+import json
 from tkinter import *
 import tkinter as tk
 import sys
+from questions import *
 
 # OS-specific ratio to adjust for platform differences
 if sys.platform == "darwin":  # macOS
@@ -31,8 +33,8 @@ def questioning():
 
 def change_exp():
     global exp_input, exp_output
-    from questions import get_questions
     questions = get_questions()
+    randomize_questions(questions)
     global q_num
     exp_input = questions[q_num]["answer"]
     exp_output = questions[q_num]["question"]
@@ -55,7 +57,7 @@ def submit_ans():
 root = tk.Tk()
 root.title("Estimation Station")
 # root.iconphoto(True, tk.PhotoImage(file='temp icon.png'))
-root.geometry("512x288")
+root.geometry("720x360")
 frame = tk.Frame(root)
 frame.place(relx=0.5, rely=0.5, anchor='center')
 
